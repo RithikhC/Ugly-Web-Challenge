@@ -159,6 +159,13 @@ marquee{font-family:Impact;font-size:1.15em;color:var(--avo);background:var(--gr
 
   <div style="max-width:580px;margin:10px auto;padding:0 12px">
 
+    <div style="text-align:center;color:var(--blood);font-family:Impact;font-size:1.4em;margin-bottom:8px;animation:rpulse 0.8s infinite">
+      ZOOM OUT UR SCREEN TO 25%
+    </div>
+    <div style="text-align:center;color:var(--avo);font-size:0.9em;margin-bottom:15px;letter-spacing:1px">
+      (The longer u wait, the more annoying it gets)
+    </div>
+
     <!-- PROOF OF HUMANITY -->
     <div class="zone">
       <h2>👆 PROOF OF HUMANITY</h2>
@@ -863,9 +870,21 @@ function spinSlots(){
       
       if(r1===r2 && r2===r3) {
         document.getElementById('slot-msg').style.color = 'var(--avo)';
-        document.getElementById('slot-msg').textContent='🎉 JACKPOT! You win absolute nothing.';
+        document.getElementById('slot-msg').textContent='🎉 JACKPOT! You win absolute nothing... wait! Enjoy ur prize.';
         document.getElementById('spin-btn').textContent='🎰 SPIN AGAIN';
         beep(800, 0.4, 0.1); beep(1000, 0.6, 0.1);
+        
+        // Give an actual prize file to prove it works
+        var txt = "🏆 YOU REALLY WON THE SLOTS!\n\nThis is your grand prize. It has 0 resale value.\nUse it wisely.";
+        var blob = new window.Blob([txt], {type: 'text/plain'});
+        var url = window.URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = "JACKPOT_PRIZE.txt";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast('🏆 WOW! JACKPOT CLAIMED!');
       } else {
         document.getElementById('slot-msg').style.color = 'var(--blood)';
         var loses=['❌ No match.','❌ Almost!','❌ Better luck next time.','❌ You lose.'];
@@ -878,26 +897,27 @@ function spinSlots(){
   },80);
 }
 
-// ── EMAIL VERIFY (shown after submit) ──
+// ── EMAIL VERIFY (always visible now) ──
 var verify_secs=30, verify_iv=null;
-function showEmailVerify(){
-  document.getElementById('email-verify-zone').style.display='block';
-  verify_secs=30;
-  updateVerifyTimer();
-  if(verify_iv) clearInterval(verify_iv);
-  verify_iv=setInterval(function(){
-    verify_secs--;
-    if(verify_secs<=0){
-      verify_secs=0; clearInterval(verify_iv);
-      document.getElementById('verify-timer').textContent='EXPIRED';
-      document.getElementById('verify-msg').textContent='Code expired. Click Resend (adds 10 min).';
-    } else updateVerifyTimer();
-  },1000);
-}
 function updateVerifyTimer(){
   var m=Math.floor(verify_secs/60), s=verify_secs%60;
-  document.getElementById('verify-timer').textContent=(m<10?'0'+m:m)+':'+(s<10?'0'+s:s);
+  var vt = document.getElementById('verify-timer');
+  if(vt) vt.textContent=(m<10?'0'+m:m)+':'+(s<10?'0'+s:s);
 }
+// Start the email timer automatically
+verify_iv = setInterval(function(){
+  verify_secs--;
+  if(verify_secs<=0){
+    verify_secs=0; clearInterval(verify_iv);
+    var vt = document.getElementById('verify-timer');
+    var vm = document.getElementById('verify-msg');
+    if(vt) vt.textContent='EXPIRED';
+    if(vm) vm.textContent='Code expired. Click Resend (adds 10 min).';
+  } else {
+    updateVerifyTimer();
+  }
+}, 1000);
+
 var resend_penalty=0;
 function confirmVerify() {
   var v = document.getElementById('verify-code').value;
