@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DIGITALMIGRAIN.COM — PSYCH WARD EDITION</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;cursor:none!important}
+:root{--beige:#FFE119;--avo:#F032E6;--blood:#46F0F0;--grey:#000075;--light:#E6194B}
+body{background:var(--grey);color:var(--beige);font-family:'Courier New',monospace;min-height:100vh;overflow-x:hidden}
+#dizzy-bg{position:fixed;inset:-50%;width:200%;height:200%;background:repeating-conic-gradient(var(--beige) 0deg 9deg,var(--avo) 9deg 18deg,var(--blood) 18deg 27deg,var(--grey) 27deg 36deg,var(--light) 36deg 45deg);animation:dspin 14s linear infinite;z-index:-2}
+@keyframes dspin{to{transform:rotate(360deg)}}
+#flashbang{position:fixed;inset:0;background:#FFF;z-index:999998;display:none;pointer-events:none}
+#xxcur{position:fixed;top:0;left:0;width:22px;height:22px;background:var(--blood);border:2px solid var(--beige);border-radius:50%;pointer-events:none;z-index:999999;mix-blend-mode:difference;will-change:transform}
+#skip-lnk{position:fixed;top:3px;left:3px;z-index:99997;font-size:.65em;color:var(--beige);background:var(--grey);padding:2px 5px;border:1px solid var(--avo);opacity:.35;text-decoration:none}
+#start-exp{position:fixed;bottom:2px;right:2px;z-index:99997;width:6px;height:6px;background:transparent;border:none;opacity:.08}
+#loader{position:fixed;inset:0;background:#000;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--avo);text-align:center;font-size:1.1em}
+#lbar{width:78%;height:30px;border:2px solid var(--blood);background:#111;margin-top:16px}
+#linner{height:100%;width:0;background:linear-gradient(90deg,var(--blood),var(--avo))}
+#ltxt{margin-top:8px;color:var(--beige);font-size:.78em}
+#dice-screen{position:fixed;inset:0;background:rgba(0,0,0,.96);z-index:90000;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Courier New',monospace;color:var(--beige);text-align:center;padding:20px}
+.dice-face{font-size:7em;display:inline-block;margin:8px;filter:drop-shadow(0 0 12px var(--blood));animation:dpulse .9s ease-in-out infinite}
+@keyframes dpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06) rotate(2deg)}}
+#dice-track{display:flex;gap:8px;justify-content:center;margin:10px 0}
+.dtick{width:34px;height:34px;border:2px solid var(--blood);border-radius:50%;font-family:Impact;font-size:.95em;display:flex;align-items:center;justify-content:center;color:#444;transition:all .3s}
+.dtick.hit{background:var(--avo);color:var(--beige);border-color:var(--avo)}
+#roll-btn{padding:13px 34px;background:var(--blood);color:var(--beige);font-family:Impact;font-size:1.3em;border:3px solid var(--beige);margin-top:13px;animation:rpulse .5s infinite}
+@keyframes rpulse{0%{box-shadow:0 0 8px var(--blood)}50%{box-shadow:0 0 28px var(--blood);transform:scale(1.04)}100%{box-shadow:0 0 8px var(--blood)}}
+#tab-overlay{display:none;position:fixed;inset:0;background:var(--blood);z-index:95000;align-items:center;justify-content:center;flex-direction:column;font-family:Impact;text-align:center;color:var(--beige)}
+#tab-overlay.show{display:flex}
+#tab-count{font-size:9em;animation:htxt .18s infinite}
+@keyframes htxt{0%{color:var(--blood)}33%{color:var(--avo)}66%{color:var(--beige)}100%{color:var(--blood)}}
+#soul-cookie{position:fixed;bottom:0;left:0;right:0;z-index:80000;background:var(--grey);border-top:3px solid var(--blood);padding:14px 20px;text-align:center;box-shadow:0 -6px 24px rgba(139,20,20,.5);transition:font-size .2s,opacity .2s}
+.sc-btns{margin-top:8px;display:flex;gap:10px;justify-content:center}
+.sc-btns button{padding:8px 22px;font-family:Impact;font-size:.95em;border:2px solid var(--blood)}
+#sc-yes{background:var(--avo);color:var(--beige)}#sc-no{background:var(--blood);color:var(--beige)}
+#gas{display:none;position:fixed;inset:0;background:var(--blood);z-index:98000;align-items:center;justify-content:center;font-family:Impact;text-align:center;color:var(--beige)}
+#gas.show{display:flex}
+#main-content{display:none}#main-content.show{display:block}
+#notif-bar{background:var(--grey);border-bottom:2px solid var(--blood);padding:5px 10px;font-size:.76em;color:var(--avo);display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:5000;overflow:hidden}
+#notif-prog-outer{flex:1;height:9px;background:#111;border:1px solid var(--blood);max-width:160px}
+#notif-prog-inner{height:100%;width:0;background:linear-gradient(90deg,var(--blood),var(--avo));animation:nfill 4s ease-in-out infinite alternate}
+@keyframes nfill{0%{width:0}88%{width:88%}}
+#chkhdr{background:repeating-conic-gradient(var(--grey) 0% 25%,var(--beige) 0% 50%) 0 0/8px 8px;animation:chkv .1s steps(1) infinite;padding:18px 10px;text-align:center;border-bottom:5px solid var(--blood)}
+@keyframes chkv{0%{background-position:0 0}25%{background-position:4px 0}50%{background-position:4px 4px}75%{background-position:0 4px}}
+#chkhdr h1{font-family:Impact;font-size:clamp(1.5em,5vw,3em);color:var(--blood);text-shadow:3px 3px var(--avo);background:rgba(0,0,0,.75);padding:7px 16px;display:inline-block;animation:htxt .25s infinite}
+.zone{max-width:560px;margin:14px auto;background:rgba(44,47,51,.9);border:3px solid var(--blood);padding:18px;color:var(--beige)}
+.zone:nth-child(even){border-color:var(--avo);transform:rotate(.3deg)}
+.zone:nth-child(odd){transform:rotate(-.3deg)}
+.zone h2{font-family:Impact;font-size:1.5em;color:var(--blood);text-shadow:2px 2px var(--avo);animation:htxt .4s infinite;margin-bottom:9px}
+#proof-count{font-size:3.5em;font-family:Impact;color:var(--avo);animation:htxt .6s infinite;display:block;text-align:center;margin:8px 0}
+#proof-btn{padding:14px 38px;background:var(--blood);color:var(--beige);font-family:Impact;font-size:1.15em;border:3px solid var(--avo);width:100%;animation:rpulse .45s infinite}
+#proof-msg{font-size:.88em;color:var(--avo);min-height:20px;margin-top:6px;text-align:center}
+#voice-area{background:rgba(0,0,0,.5);border:2px solid var(--avo);padding:12px;margin-top:8px}
+#listen-btn{padding:10px 22px;background:var(--avo);color:var(--beige);font-family:Impact;font-size:1em;border:2px solid var(--blood);width:100%;margin-top:6px}
+#voice-status{font-size:.74em;margin-top:5px;color:var(--blood);min-height:16px}
+.form-field{margin-bottom:9px;background:rgba(0,0,0,.6);border:2px solid var(--blood);padding:8px}
+.form-field label{display:block;font-size:.78em;color:var(--avo);margin-bottom:3px}
+.form-field input,.form-field textarea{width:100%;background:#000;border:2px solid var(--blood);color:var(--avo);font-family:'Courier New';font-size:.92em;padding:7px;outline:none}
+.form-field input:focus,.form-field textarea:focus{border-color:var(--beige);animation:inpShake .06s infinite}
+@keyframes inpShake{0%{transform:translate(-3px,1px)}25%{transform:translate(3px,-1px)}50%{transform:translate(-2px,2px)}75%{transform:translate(2px,-2px)}100%{transform:translate(0,0)}}
+.inc-field{background:rgba(139,20,20,.25);border:2px dashed var(--blood);padding:6px;margin:4px 0;font-size:.76em;color:var(--blood);animation:inpShake .18s infinite}
+#submit-btn{padding:13px 34px;background:linear-gradient(45deg,var(--blood),var(--avo));color:var(--beige);font-family:Impact;font-size:1.15em;border:3px solid var(--beige);width:100%;margin-top:8px;animation:rpulse .5s infinite}
+.hover-zone{max-width:560px;margin:14px auto;background:rgba(44,47,51,.9);border:3px solid var(--avo);padding:18px;transform:rotate(-.2deg)}
+.hover-zone h2{font-family:Impact;font-size:1.4em;color:var(--avo);text-shadow:2px 2px var(--blood);margin-bottom:8px}
+.hw{color:var(--grey);display:inline-block;margin:3px;font-size:1em;user-select:none;transition:color .1s,transform .15s}
+.hw:hover{color:var(--beige)}
+#screen-cleaner{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:88000;align-items:center;justify-content:center}
+#screen-cleaner.show{display:flex}
+#sc-popup{background:var(--grey);border:4px solid var(--avo);padding:26px;max-width:380px;text-align:center;font-family:'Courier New';color:var(--beige)}
+#sc-popup h3{font-family:Impact;font-size:1.4em;color:var(--avo);margin-bottom:8px}
+#clean-btn{padding:9px 22px;background:var(--blood);color:var(--beige);font-family:Impact;font-size:.95em;border:2px solid var(--avo);margin:4px}
+#noclean-btn{padding:9px 22px;background:var(--avo);color:var(--beige);font-family:Impact;font-size:.95em;border:2px solid var(--blood);margin:4px}
+#sponge{display:none;position:fixed;width:58px;height:58px;background:rgba(210,210,200,.55);border-radius:10px;border:3px solid rgba(180,180,180,.8);z-index:88001;pointer-events:none;font-size:2em;text-align:center;line-height:52px}
+.streak{position:fixed;pointer-events:none;z-index:88002;background:rgba(200,200,200,.26);border-radius:50%}
+#guilt-zone{min-height:8px;margin-bottom:8px}
+::-webkit-scrollbar{width:11px}::-webkit-scrollbar-track{background:var(--blood)}::-webkit-scrollbar-thumb{background:var(--avo);border:2px solid var(--beige)}
+marquee{font-family:Impact;font-size:1.15em;color:var(--avo);background:var(--grey);border-top:2px solid var(--blood);border-bottom:2px solid var(--blood);padding:3px 0}
+@keyframes pgshake{0%,100%{transform:translateX(0)}10%{transform:translateX(-8px)}30%{transform:translateX(8px)}50%{transform:translateX(-5px)}70%{transform:translateX(5px)}}
+.shaking{animation:pgshake .4s ease!important}
+</style>
+</head>
+<body>
+<div id="dizzy-bg"></div>
+<div id="flashbang"></div>
+<div id="xxcur"></div>
+<a id="skip-lnk" href="javascript:location.reload()">Skip to Content</a>
+<button id="start-exp" onclick="startAudio()" title=" "></button>
+
+<div id="loader">
+  <div style="font-size:1.3em;animation:htxt .4s infinite">⚕ DIGITALMIGRAIN.COM — PSYCH WARD EDITION ⚕</div>
+  <div style="font-size:.8em;color:var(--blood);margin-top:6px">Please wait. Loading your suffering.</div>
+  <div id="lbar"><div id="linner"></div></div>
+  <div id="ltxt">Initialising... 0%</div>
+</div>
+
+<div id="dice-screen">
+  <div style="font-size:1.3em;margin-bottom:5px;text-shadow:0 0 15px var(--blood);user-select:none">☠ SECURITY VERIFICATION ☠</div>
+  <div style="font-size:.82em;color:var(--beige);margin-bottom:3px">Roll two dice. Get a 7. Do it 5 times in a row.</div>
+  <div style="font-size:.68em;color:#555;margin-bottom:3px">(This is the only way in. We are sorry. We are not.)</div>
+  <div style="font-size:.9em;color:var(--light);margin-bottom:14px;font-weight:bold;background:rgba(0,0,0,.65);padding:6px 12px;border:2px solid var(--avo);animation:htxt .5s infinite">🏃 TO SKIP DICE: Catch the running emoji on screen &amp; click it!</div>
+  <div><span class="dice-face" id="d1">⚀</span><span class="dice-face" id="d2">⚀</span></div>
+  <div style="font-size:1em;color:var(--beige);margin:7px 0">Consecutive 7s:</div>
+  <div id="dice-track">
+    <div class="dtick" id="tk0">1</div><div class="dtick" id="tk1">2</div><div class="dtick" id="tk2">3</div><div class="dtick" id="tk3">4</div><div class="dtick" id="tk4">5</div>
+  </div>
+  <div id="dice-msg" style="min-height:22px;font-size:.95em;color:#8B3D3D;margin:5px 0"></div>
+  <button id="roll-btn" onclick="rollTheDice()">🎲 ROLL DICE 🎲</button>
+  <div style="font-size:.58em;color:#333;margin-top:12px">Entering transfers ownership of ur soul, liver, and WiFi password.</div>
+</div>
+<!-- RUNNER EMOJI — catch it to skip dice -->
+<div id="runner" style="position:fixed;font-size:4.5em;z-index:91000;user-select:none;transition:left .4s cubic-bezier(.22,1,.36,1),top .4s cubic-bezier(.22,1,.36,1);display:none;filter:drop-shadow(0 0 12px var(--light))" onclick="runnerClicked()" title="CLICK ME!">🏃</div>
+
+<div id="tab-overlay">
+  <div style="font-size:1.4em;margin-bottom:8px">U LEFT. PUNISHMENT COMMENCING.</div>
+  <div id="tab-count">10</div>
+  <div style="font-size:1em;margin-top:8px">Page resumes in... maybe</div>
+</div>
+
+<div id="soul-cookie">
+  <div style="font-size:1.1em;font-weight:bold">🪦 Allow us to sell your soul?</div>
+  <div style="font-size:.72em;color:#666;margin-top:3px">(Transaction already initiated. This is courtesy.)</div>
+  <div class="sc-btns">
+    <button id="sc-yes" onclick="soulAccept()">YES (cooperation noted)</button>
+    <button id="sc-no" onclick="soulDeny()">NO (consequences incoming)</button>
+  </div>
+</div>
+
+<div id="gas">
+  <div style="background:rgba(212,197,169,.15);padding:36px;max-width:460px">
+    <div style="font-size:3.5em">404</div>
+    <div style="font-size:1.05em;margin-top:8px">YOUR COMPUTER IS INFESTED<br><br>🦠 73 Instances of Regret Detected<br>Call 1-800-FAKE-NUM immediately</div>
+  </div>
+</div>
+
+<div id="screen-cleaner">
+  <div id="sc-popup">
+    <h3>🧽 Your screen looks dusty!</h3>
+    <div style="font-size:.82em;margin-bottom:12px">We detected 847 dust particles on ur screen.<br>Click "Clean" to activate our patented Digital Sponge™.</div>
+    <button id="clean-btn" onclick="startCleaning()">🧽 CLEAN (bad idea)</button>
+    <button id="noclean-btn" onclick="document.getElementById('screen-cleaner').classList.remove('show')">No thanks (it gets dirtier anyway)</button>
+  </div>
+</div>
+<div id="sponge">🧽</div>
+
+<div id="main-content">
+  <div id="chkhdr">
+    <h1>☠ DIGITALMIGRAIN.COM ☠</h1>
+    <div style="font-family:Impact;font-size:.9em;color:var(--avo);background:rgba(0,0,0,.7);padding:3px 12px;margin-top:5px;display:inline-block">PSYCH WARD EDITION • EST. 1847 • AWARD WINING</div>
+  </div>
+
+  <div id="notif-bar">
+    <span>⚠</span>
+    <span id="notif-txt">Uploading Browser History to Public Database...</span>
+    <div id="notif-prog-outer"><div id="notif-prog-inner"></div></div>
+    <span id="notif-pct" style="color:var(--beige);font-size:.88em">...</span>
+  </div>
+
+  <marquee scrollamount="14">🩸 DELETING SYSTEM32... PLEASE HOLD 🩸 &nbsp;&nbsp; UR WALLET IS BEING DRAINED &nbsp;&nbsp; WE CAN SMELL UR FEAR &nbsp;&nbsp; ENJOY UR STAY (U CANNOT LEAVE)</marquee>
+
+  <div style="max-width:580px;margin:10px auto;padding:0 12px">
+
+    <!-- PROOF OF HUMANITY -->
+    <div class="zone">
+      <h2>👆 PROOF OF HUMANITY</h2>
+      <div style="font-size:.8em;color:var(--avo);margin-bottom:8px">Click the button exactly 100 times to reveal the content. Counter starts over if you're going "too fast."</div>
+      <span id="proof-count">0 / 100</span>
+      <button id="proof-btn" onclick="proofClick()">CLICK HERE (100 times)</button>
+      <div id="proof-msg"></div>
+    </div>
+
+    <!-- INVISIBLE MAZE INFO (replaces guilt-zone) -->
+    <div style="min-height:8px;margin-bottom:8px"></div>
+
+    <!-- HOVER TEXT -->
+    <div class="hover-zone">
+      <h2>👁 CLASSIFIED INFORMATION</h2>
+      <div style="font-size:.78em;color:var(--avo);margin-bottom:8px">Hover to read. (Text moves away from ur cursor. Good luck.)</div>
+      <div id="hover-content"></div>
+    </div>
+
+    <!-- IMPOSSIBLE CAPTCHA -->
+    <div class="zone" id="captcha-zone">
+      <h2>🤖 PROVE U'RE HUMAN</h2>
+      <div style="font-size:.8em;color:var(--avo);margin-bottom:6px">Select all squares showing <b>traffic lights</b>.<br>(There are no traffic lights. All answers are wrong. Always.)</div>
+      <div id="captcha-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:8px 0"></div>
+      <div id="captcha-msg" style="font-size:.8em;color:var(--blood);min-height:18px;margin-top:4px"></div>
+      <button onclick="regenCaptcha()" style="padding:8px 20px;background:var(--grey);color:var(--avo);font-family:Impact;font-size:.9em;border:2px solid var(--avo);width:100%;margin-top:6px">🔄 NEW CAPTCHA (same result)</button>
+    </div>
+
+    <!-- DARK MODE TOGGLE -->
+    <div class="zone" style="text-align:center">
+      <h2>🌙 ACCESSIBILITY OPTIONS</h2>
+      <div style="font-size:.8em;color:var(--avo);margin-bottom:8px">We care about ur experience. (We do not.)</div>
+      <button onclick="toggleDark()" id="dark-btn" style="padding:10px 26px;background:var(--blood);color:var(--beige);font-family:Impact;font-size:1em;border:2px solid var(--avo);width:48%;animation:rpulse .6s infinite">🌙 DARK MODE</button>
+      <button onclick="toggleContrast()" id="contrast-btn" style="padding:10px 26px;background:var(--avo);color:var(--grey);font-family:Impact;font-size:1em;border:2px solid var(--blood);width:48%;animation:rpulse .7s infinite">♿ HIGH CONTRAST</button>
+      <div id="access-msg" style="font-size:.72em;color:var(--blood);margin-top:6px;min-height:16px"></div>
+    </div>
+
+    <!-- STAR RATING -->
+    <div class="zone">
+      <h2>⭐ RATE UR EXPERIENCE</h2>
+      <div style="font-size:.8em;color:var(--avo);margin-bottom:8px">Please leave an honest review.</div>
+      <div id="star-row" style="font-size:3em;display:flex;gap:6px;justify-content:center;margin:10px 0;min-height:60px"></div>
+      <div id="star-msg" style="text-align:center;font-size:.8em;min-height:18px;color:var(--blood);margin-bottom:6px"></div>
+      <button onclick="submitRating()" style="padding:10px 26px;background:var(--blood);color:var(--beige);font-family:Impact;font-size:1em;border:2px solid var(--avo);width:100%;animation:rpulse .5s infinite">SUBMIT RATING</button>
+    </div>
+
+    <!-- FAKE DOWNLOAD -->
+    <div class="zone">
+      <h2>⬇️ DOWNLOAD OUR FREE APP</h2>
+      <div style="font-size:.8em;color:var(--avo);margin-bottom:8px">100% free. No viruses. (Many viruses.) Size: 2.3 GB of nothing.</div>
+      <button id="dl-btn" onclick="fakeDownload()" style="padding:12px 30px;background:var(--avo);color:var(--beige);font-family:Impact;font-size:1.1em;border:2px solid var(--blood);width:100%;animation:rpulse .5s infinite">⬇ DOWNLOAD NOW</button>
+      <div id="dl-outer" style="display:none;height:20px;background:#111;border:2px solid var(--blood);margin-top:8px;overflow:hidden">
+        <div id="dl-inner" style="height:100%;width:0;background:linear-gradient(90deg,var(--blood),var(--avo));transition:width .25s"></div>
+      </div>
+      <div id="dl-msg" style="font-size:.76em;min-height:18px;margin-top:5px;color:var(--avo)"></div>
+    </div>
+
+    <!-- SLOT MACHINE -->
+    <div class="zone" style="text-align:center">
+      <h2>🎰 WIN A FREE PRIZE</h2>
+      <div style="font-size:.8em;color:var(--avo);margin-bottom:8px">Match 3 to WIN! Odds: 1 in ∞. Prize: nothing.</div>
+      <div id="slot-display" style="font-size:3.2em;display:flex;justify-content:center;gap:10px;margin:10px 0;background:rgba(0,0,0,.6);padding:10px;border:3px solid var(--blood)">
+        <span id="s1">🍋</span><span style="color:var(--blood);font-size:.5em;align-self:center">|</span><span id="s2">🍒</span><span style="color:var(--blood);font-size:.5em;align-self:center">|</span><span id="s3">🎰</span>
+      </div>
+      <div id="slot-msg" style="font-size:.85em;min-height:22px;margin-bottom:8px;color:var(--blood)"></div>
+      <button onclick="spinSlots()" id="spin-btn" style="padding:12px 32px;background:var(--blood);color:var(--beige);font-family:Impact;font-size:1.15em;border:3px solid var(--avo);width:100%;animation:rpulse .45s infinite">🎰 SPIN TO LOSE</button>
+    </div>
+
+    <!-- EMAIL VERIFY (shown permanently now) -->
+    <div class="zone" id="email-verify-zone" style="border-color:var(--avo)">
+      <h2>📬 VERIFY UR EMAIL</h2>
+      <div style="font-size:.82em;color:var(--avo);margin-bottom:8px">Enter the code we "sent" u. (Any 4 digits will work).</div>
+      <div id="verify-timer" style="font-size:2em;font-family:Impact;color:var(--blood);text-align:center;margin:8px 0;animation:htxt .4s infinite">00:30</div>
+      <input type="text" id="verify-code" placeholder="____" style="font-size:2em;text-align:center;width:100px;background:#000;color:var(--avo);border:2px solid var(--blood);display:block;margin:0 auto 8px auto" maxlength="4">
+      <button onclick="confirmVerify()" style="padding:10px 24px;background:var(--blood);color:var(--beige);font-family:Impact;font-size:1.1em;border:2px solid var(--avo);width:100%;margin-bottom:6px">✅ SUBMIT CODE</button>
+      <button onclick="resendVerify()" style="padding:8px 24px;background:var(--grey);color:var(--beige);font-family:Impact;font-size:.85em;border:2px solid var(--avo);width:100%">📤 RESEND EMAIL (+10 min)</button>
+      <div id="verify-msg" style="font-size:.76em;color:var(--blood);margin-top:6px;min-height:16px"></div>
+    </div>
+
+  </div>
+
+  <marquee scrollamount="18" direction="right" style="background:var(--blood);color:var(--beige);margin-top:10px">⚠ LEAVING VOIDS UR WARRANTY ⚠ &nbsp;&nbsp; UR IP SOLD TO 847 COMPANIES &nbsp;&nbsp; WE RENAMED UR DESKTOP FOLDER TO "ur stuff (wrong)" &nbsp;&nbsp;</marquee>
+</div>
+
+<script>
+// ── BAD VARIABLE NAMES (as required) ──
+var constant_pain = [];
+var anxiety_level = 0;
+var is_user_crying = false;
+var consecutive_sevens = 0;
+var dice_rolling = false;
+var proof_clicks = 0;
+var cursor_size = 22;
+var vel_x = 0, vel_y = 0, pos_x = 0, pos_y = 0;
+var raw_mx = 0, raw_my = 0;
+var audio_started = false;
+var ac = null;
+var incomplete_fields = {};
+var cleaning_active = false;
+var secret_click_count = 0;
+var secret_typed = '';
+var tab_iv = null;
+var notif_idx = 0;
+var notif_pct = 0;
+var hue_deg = 0;
+var last_beep_t = 0;
+
+// ── TOAST SYSTEM ──
+function showToast(msg) {
+  var t = document.createElement('div');
+  t.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--blood);color:var(--beige);padding:12px 24px;font-family:Impact;font-size:1.2em;border:4px solid var(--avo);z-index:999999;pointer-events:none;animation:rpulse 0.5s infinite';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(function() { 
+    t.style.opacity = '0'; 
+    t.style.transition = 'opacity 0.4s'; 
+    setTimeout(function() { if(t.parentNode) t.parentNode.removeChild(t); }, 400);
+  }, 3500);
+}
+
+// ── AUDIO CONTEXT ──
+function getAC() {
+  if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+  return ac;
+}
+
+function startAudio() {
+  if (audio_started) return;
+  audio_started = true;
+  getAC().resume();
+  startDialup();
+  startBabyCry();
+  startHappyBirthday();
+  startShepard();
+  startMosquito();
+  startDiscordantArp();
+}
+
+// Dial-up modem loop
+function startDialup() {
+  var ctx = getAC();
+  var freqs = [2100, 1300, 770, 1200, 2225, 300, 3000, 1800];
+  var t = ctx.currentTime;
+  freqs.forEach(function(f, i) {
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.connect(g); g.connect(ctx.destination);
+    o.frequency.value = f; o.type = 'square';
+    var s = t + i * 0.22;
+    g.gain.setValueAtTime(0, s);
+    g.gain.linearRampToValueAtTime(0.025, s + 0.02);
+    g.gain.setValueAtTime(0.025, s + 0.17);
+    g.gain.linearRampToValueAtTime(0, s + 0.22);
+    o.start(s); o.stop(s + 0.25);
+  });
+  setTimeout(startDialup, 2200);
+}
+
+// Baby cry simulation
+function startBabyCry() {
+  var ctx = getAC();
+  var o = ctx.createOscillator(), g = ctx.createGain();
+  var lfo = ctx.createOscillator(), lg = ctx.createGain();
+  lfo.connect(lg); lg.connect(o.frequency);
+  o.connect(g); g.connect(ctx.destination);
+  o.type = 'sawtooth'; o.frequency.value = 450;
+  lfo.type = 'sine'; lfo.frequency.value = 4;
+  lg.gain.value = 180; g.gain.value = 0.032;
+  var t = ctx.currentTime;
+  o.start(t); lfo.start(t);
+  o.stop(t + 2.5); lfo.stop(t + 2.5);
+  setTimeout(startBabyCry, 4000 + Math.random() * 3000);
+}
+
+// Happy Birthday — slow & distorted
+var hb_f = [261,293,261,349,329,261,293,261,392,349,261,523,440,349,329,293,466,440,349,392,349];
+var hb_d = [0.3,0.15,0.45,0.45,0.9,0.3,0.15,0.45,0.45,0.9,0.3,0.15,0.45,0.45,0.45,0.9,0.3,0.15,0.45,0.45,0.9];
+function startHappyBirthday() {
+  var ctx = getAC();
+  var dist = ctx.createWaveShaper();
+  var c = new Float32Array(256);
+  for (var i = 0; i < 256; i++) { var x = i*2/256-1; c[i] = (3+20)*x*20*0.005236/(3.14159+20*Math.abs(x)); }
+  dist.curve = c;
+  dist.connect(ctx.destination);
+  var t = ctx.currentTime, total = 0;
+  hb_f.forEach(function(f, i) {
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.connect(g); g.connect(dist);
+    o.frequency.value = f * 0.45;
+    g.gain.setValueAtTime(0.04, t + total);
+    g.gain.linearRampToValueAtTime(0.001, t + total + hb_d[i] * 2.2);
+    o.start(t + total); o.stop(t + total + hb_d[i] * 2.2 + 0.05);
+    total += hb_d[i] * 2.2;
+  });
+  setTimeout(startHappyBirthday, total * 1000 + 6000);
+}
+
+// Shepard Tone
+function startShepard() {
+  var ctx = getAC();
+  var bases = [55,110,220,440,880,1760];
+  var oscs = bases.map(function(f) {
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.connect(g); g.connect(ctx.destination);
+    o.type = 'sine'; o.frequency.value = f; g.gain.value = 0; o.start();
+    return {o:o, g:g, b:f};
+  });
+  setInterval(function() {
+    var t = (Date.now() % 10000) / 10000;
+    oscs.forEach(function(item, i) {
+      item.o.frequency.value = item.b * Math.pow(2, t);
+      var p = (i / oscs.length + t) % 1, d = p - 0.5;
+      item.g.gain.value = Math.max(0, Math.exp(-8*d*d) * 0.05);
+    });
+  }, 55);
+}
+
+// Beep on mousemove
+function playBeep(freq) {
+  if (!audio_started) return;
+  var ctx = getAC();
+  var o = ctx.createOscillator(), g = ctx.createGain();
+  o.connect(g); g.connect(ctx.destination);
+  o.frequency.value = freq; o.type = 'sine';
+  g.gain.setValueAtTime(0.04, ctx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
+  o.start(); o.stop(ctx.currentTime + 0.1);
+}
+
+// Vacuum cleaner
+function playVacuum() {
+  var ctx = getAC();
+  var dur = 5, sr = ctx.sampleRate;
+  var buf = ctx.createBuffer(1, sr*dur, sr);
+  var dat = buf.getChannelData(0);
+  for (var i = 0; i < dat.length; i++) dat[i] = (Math.random()*2-1)*0.85;
+  var src = ctx.createBufferSource();
+  src.buffer = buf;
+  var filt = ctx.createBiquadFilter();
+  filt.type = 'bandpass'; filt.frequency.value = 900; filt.Q.value = 0.4;
+  src.connect(filt); filt.connect(ctx.destination);
+  src.start();
+}
+
+// Scream
+function playScream() {
+  var ctx = getAC();
+  var dur = 1.6, sr = ctx.sampleRate;
+  var buf = ctx.createBuffer(1, sr*dur, sr);
+  var dat = buf.getChannelData(0);
+  for (var i = 0; i < dat.length; i++) {
+    var t = i/sr;
+    dat[i] = ((Math.random()*2-1)*0.22 + Math.sin(2*Math.PI*(880+450*Math.sin(t*18))*t)*0.35 + Math.sin(2*Math.PI*(1350+280*Math.sin(t*24))*t)*0.22) * Math.min(1,t*8)*Math.exp(-t*0.55);
+  }
+  var src = ctx.createBufferSource();
+  src.buffer = buf; src.connect(ctx.destination); src.start();
+}
+
+function beep(f,d,v) {
+  if(!ac) return;
+  var o=ac.createOscillator(),g=ac.createGain();
+  o.connect(g);g.connect(ac.destination);
+  o.frequency.value=f||440;o.type='sawtooth';
+  g.gain.setValueAtTime(v||0.07,ac.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+(d||0.15));
+  o.start();o.stop(ac.currentTime+(d||0.15)+0.05);
+}
+
+// ── SIMPLE SCALABLE CURSOR (replaces broken physics) ──
+var xxcur = document.getElementById('xxcur');
+function updatemx(e) {
+  var t = e.touches ? e.touches[0] : e;
+  if(t) { raw_mx = t.clientX; raw_my = t.clientY; }
+  var now = Date.now();
+  if (audio_started && now - last_beep_t > 140) {
+    last_beep_t = now; playBeep(400 + Math.random() * 2200);
+  }
+}
+document.addEventListener('mousemove', updatemx);
+document.addEventListener('touchmove', updatemx);
+
+(function simpleCursorUpdate() {
+  pos_x = raw_mx; pos_y = raw_my;
+  var hs = cursor_size / 2;
+  xxcur.style.transform = 'translate3d(' + (pos_x - hs) + 'px, ' + (pos_y - hs) + 'px, 0)';
+  xxcur.style.width = cursor_size + 'px';
+  xxcur.style.height = cursor_size + 'px';
+  if(mosq_osc) mosq_osc.frequency.setTargetAtTime(800 + Math.min(1000, Math.hypot(vel_x, vel_y) * 15), getAC().currentTime, 0.1);
+  requestAnimationFrame(simpleCursorUpdate);
+})();
+
+document.addEventListener('click', function() {
+  startAudio();
+  // Cursor grows but caps so it doesn't block entire screen forever
+  cursor_size = Math.min(cursor_size * 1.06, 250);
+});
+
+// ── LOADER ──
+var lpct = 0;
+var linn = document.getElementById('linner');
+var ltxt = document.getElementById('ltxt');
+function runLoader() {
+  var iv = setInterval(function() {
+    lpct += lpct < 80 ? 2.2 : 0.12;
+    if (lpct >= 99) {
+      clearInterval(iv);
+      lpct = 99;
+      linn.style.width = '99%';
+      ltxt.textContent = 'Stuck at 99%... please wait...';
+      setTimeout(function() {
+        ltxt.textContent = 'ERROR: Re-calculating... 0%';
+        linn.style.width = '0%'; lpct = 0;
+        setTimeout(runLoader, 400);
+      }, 8000);
+    } else {
+      linn.style.width = lpct + '%';
+      ltxt.textContent = 'Loading... ' + Math.floor(lpct) + '%';
+    }
+  }, 55);
+}
+runLoader();
+setTimeout(function() { document.getElementById('loader').style.display = 'none'; }, 12000);
+
+// ── FLASHBANG every 15s ──
+setTimeout(function() {
+  setInterval(function() {
+    var fb = document.getElementById('flashbang');
+    fb.style.display = 'block';
+    setTimeout(function() { fb.style.display = 'none'; }, 100);
+  }, 15000);
+}, 13000);
+
+// ── HUE ROTATE every 5s ──
+setInterval(function() {
+  hue_deg = (hue_deg + 45) % 360;
+  document.body.style.filter = 'hue-rotate(' + hue_deg + 'deg)';
+}, 5000);
+
+// ── DICE LOGIN ──
+var dc = ['⚀','⚁','⚂','⚃','⚄','⚅'];
+function rollTheDice() {
+  if (dice_rolling) return;
+  dice_rolling = true; startAudio();
+  var d1 = document.getElementById('d1'), d2 = document.getElementById('d2');
+  var mg = document.getElementById('dice-msg');
+  var frames = 0;
+  var iv = setInterval(function() {
+    d1.textContent = dc[Math.floor(Math.random()*6)];
+    d2.textContent = dc[Math.floor(Math.random()*6)];
+    if (++frames >= 26) {
+      clearInterval(iv);
+      var v1 = Math.floor(Math.random()*6)+1, v2 = Math.floor(Math.random()*6)+1;
+      d1.textContent = dc[v1-1]; d2.textContent = dc[v2-1];
+      var total = v1 + v2;
+      if (total === 7) {
+        consecutive_sevens++;
+        beep(880, 0.2, 0.1);
+        mg.style.color = '#6B7A3E';
+        mg.textContent = '✅ SEVEN! ' + consecutive_sevens + '/5';
+        document.getElementById('tk' + (consecutive_sevens-1)).classList.add('hit');
+        if (consecutive_sevens >= 5) { mg.textContent = '🔓 ACCESS GRANTED (u will regret this)'; setTimeout(enterSite, 1200); dice_rolling = false; return; }
+      } else {
+        consecutive_sevens = 0;
+        beep(150, 0.4, 0.1);
+        mg.style.color = var_blood_hex();
+        var tt = ['Got ' + total + '. Not 7. Try again. Forever.','WRONG. ' + total + ' ≠ 7.','Oh wow ' + total + '. Roll again.','Dice rejected u (' + total + ').', total + '! So close. Not close.'];
+        mg.textContent = tt[Math.floor(Math.random()*tt.length)];
+        ['tk0','tk1','tk2','tk3','tk4'].forEach(function(id){ document.getElementById(id).classList.remove('hit'); });
+      }
+      dice_rolling = false;
+    }
+  }, 80);
+}
+function var_blood_hex() { return '#8B1414'; }
+
+// ── RUNNER EMOJI BYPASS ──
+var runner_el = null;
+var runner_iv = null;
+function initRunner() {
+  runner_el = document.getElementById('runner');
+  runner_el.style.display = 'block';
+  moveRunner();
+}
+function moveRunner() {
+  if (!runner_el || !runner_el.offsetParent && runner_el.style.display==='none') return;
+  var dice = document.getElementById('dice-screen');
+  if (!dice || dice.style.display === 'none') { runner_el.style.display='none'; return; }
+  var maxW = window.innerWidth - 60, maxH = window.innerHeight - 60;
+  runner_el.style.left = (Math.floor(Math.random() * maxW)) + 'px';
+  runner_el.style.top  = (Math.floor(Math.random() * maxH)) + 'px';
+  // Flip direction randomly
+  runner_el.style.transform = Math.random() > 0.5 ? 'scaleX(-1)' : 'scaleX(1)';
+  runner_iv = setTimeout(moveRunner, 600 + Math.random() * 700);
+}
+function runnerClicked() {
+  if (runner_iv) clearTimeout(runner_iv);
+  runner_el.textContent = '🎉';
+  runner_el.style.transition = 'none';
+  document.getElementById('dice-msg').textContent = '🏃 U caught the runner! Skipping dice... (u will regret this more)';
+  document.getElementById('dice-msg').style.color = '#6B7A3E';
+  startAudio();
+  setTimeout(function() { runner_el.style.display='none'; enterSite(); }, 1300);
+}
+setTimeout(initRunner, 1200);
+
+function enterSite() {
+  document.getElementById('dice-screen').style.display = 'none';
+  document.getElementById('main-content').classList.add('show');
+  buildHoverText();
+  spawnMaze();
+  startAudio();
+  setTimeout(function() { document.getElementById('screen-cleaner').classList.add('show'); }, 22000);
+}
+
+// ── TAB PUNISHMENT ──
+document.addEventListener('visibilitychange', function() {
+  if (document.hidden) return;
+  var tov = document.getElementById('tab-overlay');
+  tov.classList.add('show'); playScream();
+  var cnt = 10; document.getElementById('tab-count').textContent = cnt;
+  if (tab_iv) clearInterval(tab_iv);
+  tab_iv = setInterval(function() {
+    document.getElementById('tab-count').textContent = --cnt;
+    if (cnt <= 0) { clearInterval(tab_iv); tov.classList.remove('show'); }
+  }, 1000);
+});
+
+// ── SOUL COOKIE ──
+function soulAccept() { document.getElementById('soul-cookie').style.display = 'none'; showToast('✅ Soul accepted. Thank u. It will not help.'); }
+function soulDeny() {
+  is_user_crying = true; anxiety_level = 100; beep(100,1,0.2);
+  var ck = document.getElementById('soul-cookie');
+  var mc = document.getElementById('main-content');
+  mc.classList.add('shaking');
+  setTimeout(function(){ mc.classList.remove('shaking'); }, 600);
+  var sz = 18;
+  var iv = setInterval(function() {
+    sz = Math.max(4, sz - 0.7);
+    ck.style.fontSize = sz + 'px'; ck.style.opacity = (sz/18).toFixed(2);
+    mc.style.animation = 'pgshake .22s infinite';
+    if (sz <= 4) { clearInterval(iv); ck.style.display = 'none'; mc.style.animation = ''; showToast('❌ Denied. Soul sold anyway. Good day.'); }
+  }, 75);
+}
+
+// ── 404 GASLIGHTER ──
+setTimeout(function() {
+  setInterval(function() {
+    var g = document.getElementById('gas'); g.classList.add('show'); beep(150,0.5,0.1);
+    setTimeout(function(){ g.classList.remove('show'); }, 4000);
+  }, 30000);
+}, 14000);
+
+// ── PROOF OF HUMANITY ──
+var humanity_proven = false;
+function proofClick() {
+  if (humanity_proven) return;
+  startAudio(); proof_clicks++;
+  if (proof_clicks >= 100) {
+    humanity_proven = true;
+    document.getElementById('proof-msg').style.color = 'var(--avo)';
+    document.getElementById('proof-msg').textContent = '✅ HUMANITY VERIFIED. U may continue to suffer.';
+    beep(880, 0.4, 0.2);
+    document.getElementById('proof-count').textContent = '100 / 100';
+    document.getElementById('proof-btn').style.opacity = '0.3';
+    document.getElementById('proof-btn').textContent = 'UNLOCKED';
+    showToast('🔓 Humanity passed. It does not help you.');
+    return;
+  }
+  beep(300 + proof_clicks * 5, 0.06, 0.06);
+  document.getElementById('proof-count').textContent = proof_clicks + ' / 100';
+  document.getElementById('proof-msg').style.color = '#6B7A3E';
+  document.getElementById('proof-msg').textContent = proof_clicks > 80 ? '⚠ Careful... don\'t mess up now!' : proof_clicks > 50 ? '😮 Getting tired?' : '👆 Keep clicking...';
+}
+
+// ── SCREEN CLEANER (ERASES UI) ──
+function startCleaning() {
+  document.getElementById('screen-cleaner').classList.remove('show');
+  var sp = document.getElementById('sponge');
+  sp.style.display = 'block'; cleaning_active = true;
+  showToast('🧽 Sponge active! Wipe over elements to ERASE them!');
+  
+  function mmErase(e) {
+    if (!cleaning_active) return;
+    sp.style.left = (e.clientX - 29) + 'px'; sp.style.top = (e.clientY - 29) + 'px';
+    sp.style.display = 'none'; // hide temp to get element under
+    var el = document.elementFromPoint(e.clientX, e.clientY);
+    sp.style.display = 'block';
+    
+    if (el && el !== document.body && el.id !== 'dizzy-bg' && el.id !== 'xxcur') {
+      el.style.opacity = '0';
+      el.style.pointerEvents = 'none';
+      el.style.transition = 'opacity 0.3s ease';
+    }
+  }
+  document.addEventListener('mousemove', mmErase);
+  
+  setTimeout(function() { 
+    cleaning_active = false; 
+    sp.style.display = 'none'; 
+    document.removeEventListener('mousemove', mmErase);
+    showToast('✅ Cleaning finished. We hope u didn\'t erase anything important.'); 
+  }, 12000);
+}
+
+// ── HOVER TEXT that moves away ──
+var hover_words = ['CLASSIFIED','UR DATA','IS BEING','HARVESTED','RIGHT NOW','AS U READ','THIS TEXT','WHICH MOVES','AWAY FROM','UR CURSOR','LIKE UR HOPES','AND DREAMS','DO NOT','HOVER HERE','WE WARNED','U ALREADY','STOP TRYING','TO READ THIS','IT MOVES','ON PURPOSE'];
+function buildHoverText() {
+  var hc = document.getElementById('hover-content');
+  hc.innerHTML = '';
+  hover_words.forEach(function(w) {
+    var span = document.createElement('span');
+    span.className = 'hw';
+    span.textContent = w;
+    span.addEventListener('mousemove', function(e) {
+      var r = span.getBoundingClientRect();
+      var dx = (r.left+r.width/2) - e.clientX, dy = (r.top+r.height/2) - e.clientY;
+      var dist = Math.hypot(dx,dy) || 1;
+      span.style.transform = 'translate(' + (dx/dist*22) + 'px,' + (dy/dist*22) + 'px)';
+      span.style.color = 'var(--beige)';
+    });
+    span.addEventListener('mouseleave', function() {
+      span.style.transform = '';
+      span.style.color = 'var(--grey)';
+    });
+    hc.appendChild(span);
+    hc.appendChild(document.createTextNode(' '));
+  });
+}
+
+// ── MAZE DIVS (50 invisible) ──
+function spawnMaze() {
+  for (var i = 0; i < 50; i++) {
+    (function() {
+      var md = document.createElement('div');
+      md.style.cssText = 'position:fixed;width:55px;height:55px;z-index:150;background:transparent;pointer-events:all;left:'+(Math.random()*90)+'vw;top:'+(Math.random()*90+5)+'vh';
+      md.addEventListener('mouseenter', function() {
+        beep(200+Math.random()*700, 0.06, 0.03);
+        md.style.background = 'rgba(230,25,75,.35)'; // using --lightish
+        setTimeout(function(){ md.style.background='transparent'; }, 110);
+        var sb = document.getElementById('submit-btn');
+        if (sb) { sb.style.transform='translate('+(Math.random()-.5)*28+'px,'+(Math.random()-.5)*18+'px)'; setTimeout(function(){ sb.style.transform=''; },380); }
+      });
+      document.body.appendChild(md);
+    })();
+  }
+}
+
+// ── NOTIF BAR ──
+var notif_msgs = ['Uploading Browser History to Public Database...','Deleting System32... Step 1 of 1 (irreversible)','Scanning Webcam Feed... Smile!','Selling Location to 47 Advertisers...','Harvesting Contact List... 284 Found','Reading Saved Passwords... Done. Sold.','Screen Recording in Progress... Frame 8,492','Generating Embarrassing Search History Report...'];
+setInterval(function() {
+  notif_idx = (notif_idx+1) % notif_msgs.length;
+  var nt = document.getElementById('notif-txt');
+  if (nt) nt.textContent = notif_msgs[notif_idx];
+  notif_pct = 0;
+}, 4200);
+setInterval(function() {
+  notif_pct = Math.min(99, notif_pct + Math.random()*2.8);
+  var np = document.getElementById('notif-pct');
+  if (np) np.textContent = Math.floor(notif_pct) + '%';
+}, 200);
+
+// ── TOAST ──
+var tc = document.createElement('div');
+tc.style.cssText = 'position:fixed;top:66px;right:7px;z-index:87000;display:flex;flex-direction:column;gap:4px;pointer-events:none;max-width:225px';
+document.body.appendChild(tc);
+function showToast(msg) {
+  var t = document.createElement('div');
+  t.style.cssText = 'padding:8px 12px;background:rgba(44,47,51,.96);border:2px solid var(--blood);color:var(--beige);font-family:Courier New,monospace;font-size:.7em;word-break:break-word;border-left:4px solid var(--avo)';
+  t.textContent = msg; tc.appendChild(t);
+  setTimeout(function(){ t.remove(); }, 5000);
+}
+
+// ── RANDOM TITLE ──
+var wtf_titles = ['⚕ DELETING SYSTEM32...','🩸 ur soul was purchased','(1) URGENT msg from ur PC','VIRUS DETECTED (its u)','ur warranty: EXPIRED TODAY','ERROR 404: ur sanity not found','🧪 SYSTEM SCAN IN PROGRESS','ur browser history: UPLOADING'];
+setInterval(function(){ document.title = wtf_titles[Math.floor(Math.random()*wtf_titles.length)]; }, 2000);
+
+// ── PURCHASE TOASTS ──
+var fbuyers = ['Ahmed K.','Anonymous','ur Mum','Jeff (again)','The Algorithm','A Bot'];
+var fitems  = ['ur Soul (basic)','ur Search History (premium)','ur Contacts List','ur Embarrassment (bulk)','1x Nothing'];
+setInterval(function(){ showToast('🛒 ' + fbuyers[Math.floor(Math.random()*fbuyers.length)] + ' purchased "' + fitems[Math.floor(Math.random()*fitems.length)] + '"'); }, 9000);
+
+// ── RANDOM POPUPS ──
+var scary = ['ALERT: ur mouse has been moving.\n\nEvery coordinate is logged.\nUrIP: definitely ur actual IP.','SYSTEM: Webcam activated.\nSmile for our records.\n\n(photo taken)','NOTICE: ur typing speed flagged as suspicious.\nPlease type faster. Or slower. Both are wrong.','ERROR: ur patience not found.\n\nWould u like to download more patience?\n[OK]   [OK]'];
+setTimeout(function() {
+  setInterval(function() { if (!document.hidden) alert(scary[Math.floor(Math.random()*scary.length)]); }, 35000);
+}, 25000);
+
+// ── RIGHT CLICK ──
+document.addEventListener('contextmenu', function(e) {
+  e.preventDefault(); beep(150,0.3,0.1);
+  showToast('🚫 Right-click = legally binding contract. U owe us €0.01.');
+});
+
+// ── COPY HIJACK ──
+document.addEventListener('copy', function(e) {
+  e.clipboardData.setData('text/plain','[REDACTED by DIGITALMIGRAIN SECURITY]\n\nNote: ur original text was also sold to 3 companies.');
+  e.preventDefault();
+});
+
+// ── BODY SHAKE periodically ──
+setInterval(function() {
+  document.body.style.marginLeft = (Math.random()-.5)*6+'px';
+  document.body.style.marginTop  = (Math.random()-.5)*6+'px';
+}, 100);
+
+// ── STAR RATING (functional) ──
+var star_val = 0;
+function buildStars() {
+  var sr = document.getElementById('star-row'); if(!sr) return;
+  sr.innerHTML = '';
+  for(var i=0;i<5;i++){
+    (function(idx){
+      var s = document.createElement('span');
+      s.textContent='☆'; s.style.cssText='display:inline-block;cursor:pointer!important;transition:transform .12s,color .2s;position:relative';
+      s.addEventListener('mouseenter',function(){ star_val=idx+1; updateStars(); });
+      s.addEventListener('mouseleave',function(){ star_val=0; updateStars(); });
+      s.addEventListener('click',function(){ 
+        star_val=idx+1; 
+        s.style.transform='scale(1.5)';
+        setTimeout(function(){ s.style.transform='scale(1)'; },200);
+      });
+      sr.appendChild(s);
+    })(i);
+  }
+}
+function updateStars(){
+  var ch=document.getElementById('star-row').children;
+  for(var i=0;i<ch.length;i++) ch[i].textContent = i<star_val?'⭐':'☆';
+}
+function submitRating(){
+  beep(150,.3,.1);
+  if(star_val === 5) {
+    document.getElementById('star-msg').textContent='Review logged: 5/5 ⭐. Wow, u have low standards.';
+    showToast('⭐ 5 stars? Ur easily impressed.');
+  } else if (star_val === 0) {
+    document.getElementById('star-msg').textContent='Review logged: 0/5 ⭐. Valid.';
+    showToast('⭐ 0 stars received. Fair enough.');
+  } else {
+    document.getElementById('star-msg').textContent='Review logged: ' + star_val + '/5 ⭐. We will try to be worse next time.';
+    showToast('⭐ ' + star_val + ' stars received.');
+  }
+}
+
+// ── FAKE DOWNLOAD (actually downloads a text file) ──
+var dl_running=false;
+function fakeDownload(){
+  if(dl_running) return; dl_running=true; beep(440,.1,.1);
+  document.getElementById('dl-outer').style.display='block';
+  document.getElementById('dl-btn').textContent='⏳ Downloading...';
+  var pct=0;
+  var iv=setInterval(function(){
+    pct+=Math.random()*4;
+    if(pct>=100){
+      pct=100; clearInterval(iv);
+      document.getElementById('dl-inner').style.width='100%';
+      document.getElementById('dl-msg').textContent='✅ DOWNLOAD COMPLETE!';
+      document.getElementById('dl-msg').style.color='var(--avo)';
+      document.getElementById('dl-btn').textContent='⬇ DOWNLOADED';
+      
+      // trigger real download
+      var txt = "You actually waited for this download.\nCongratulations, here is ur absolutely useless file.\n\nEnjoy the Ugly Web Challenge!";
+      var blob = new window.Blob([txt], {type: 'text/plain'});
+      var url = window.URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = "totally_not_a_virus.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      
+      showToast('⬇ File downloaded successfully.');
+      setTimeout(function(){ dl_running=false; }, 5000);
+      return;
+    }
+    document.getElementById('dl-inner').style.width=pct+'%';
+    document.getElementById('dl-msg').textContent='Downloading... '+Math.floor(pct)+'% (est. time: soon)';
+  },120);
+}
+
+// ── SLOT MACHINE (actually can win) ──
+var slot_syms=['🍋','🍒','🎰','💀','🍆'];
+var spinning=false;
+function spinSlots(){
+  if(spinning) return; spinning=true; beep(550,.1,.1);
+  document.getElementById('spin-btn').textContent='⏳ SPINNING...';
+  document.getElementById('slot-msg').textContent='';
+  var s1=document.getElementById('s1'),s2=document.getElementById('s2'),s3=document.getElementById('s3');
+  var frames=0;
+  var iv=setInterval(function(){
+    s1.textContent=slot_syms[Math.floor(Math.random()*slot_syms.length)];
+    s2.textContent=slot_syms[Math.floor(Math.random()*slot_syms.length)];
+    s3.textContent=slot_syms[Math.floor(Math.random()*slot_syms.length)];
+    if(++frames>=20){
+      clearInterval(iv);
+      var r1=Math.floor(Math.random()*slot_syms.length),r2=Math.floor(Math.random()*slot_syms.length),r3=Math.floor(Math.random()*slot_syms.length);
+      
+      // 30% chance to force a win
+      if (Math.random() < 0.3) {
+        r2 = r1; r3 = r1;
+      }
+      
+      s1.textContent=slot_syms[r1]; s2.textContent=slot_syms[r2]; s3.textContent=slot_syms[r3];
+      
+      if(r1===r2 && r2===r3) {
+        document.getElementById('slot-msg').style.color = 'var(--avo)';
+        document.getElementById('slot-msg').textContent='🎉 JACKPOT! You win absolute nothing.';
+        document.getElementById('spin-btn').textContent='🎰 SPIN AGAIN';
+        beep(800, 0.4, 0.1); beep(1000, 0.6, 0.1);
+      } else {
+        document.getElementById('slot-msg').style.color = 'var(--blood)';
+        var loses=['❌ No match.','❌ Almost!','❌ Better luck next time.','❌ You lose.'];
+        document.getElementById('slot-msg').textContent=loses[Math.floor(Math.random()*loses.length)];
+        document.getElementById('spin-btn').textContent='🎰 SPIN AGAIN (probably lose)';
+        beep(150,.5,.1);
+      }
+      spinning=false;
+    }
+  },80);
+}
+
+// ── EMAIL VERIFY (shown after submit) ──
+var verify_secs=30, verify_iv=null;
+function showEmailVerify(){
+  document.getElementById('email-verify-zone').style.display='block';
+  verify_secs=30;
+  updateVerifyTimer();
+  if(verify_iv) clearInterval(verify_iv);
+  verify_iv=setInterval(function(){
+    verify_secs--;
+    if(verify_secs<=0){
+      verify_secs=0; clearInterval(verify_iv);
+      document.getElementById('verify-timer').textContent='EXPIRED';
+      document.getElementById('verify-msg').textContent='Code expired. Click Resend (adds 10 min).';
+    } else updateVerifyTimer();
+  },1000);
+}
+function updateVerifyTimer(){
+  var m=Math.floor(verify_secs/60), s=verify_secs%60;
+  document.getElementById('verify-timer').textContent=(m<10?'0'+m:m)+':'+(s<10?'0'+s:s);
+}
+var resend_penalty=0;
+function confirmVerify() {
+  var v = document.getElementById('verify-code').value;
+  if(v.length > 0) {
+    document.getElementById('verify-msg').textContent = '✅ Code accepted. Proceeding to spam ur inbox.';
+    document.getElementById('verify-msg').style.color = 'var(--avo)';
+    beep(600,0.3,0.1);
+    setTimeout(function() { document.getElementById('email-verify-zone').style.display='none'; }, 2000);
+  } else {
+    document.getElementById('verify-msg').textContent = '❌ Code empty.';
+  }
+}
+function resendVerify(){
+  resend_penalty+=600;
+  verify_secs=30+resend_penalty;
+  clearInterval(verify_iv);
+  verify_iv=setInterval(function(){ verify_secs--; if(verify_secs<=0){verify_secs=0;clearInterval(verify_iv);document.getElementById('verify-timer').textContent='EXPIRED';}else updateVerifyTimer(); },1000);
+  document.getElementById('verify-msg').textContent='📤 Code resent! Timer extended.';
+  showToast('📬 Code resent. Timer: +'+(resend_penalty/60)+' min.');
+}
+
+// ── SESSION TIMEOUT TOASTS ──
+function scheduleSessionWarn(){
+  var delay=25000+Math.random()*20000;
+  setTimeout(function(){
+    showToast('⚠️ SESSION EXPIRING in 30 seconds! Move mouse to extend.');
+    setTimeout(function(){ showToast('⚠️ 5 seconds left! (nothing actually happens)'); scheduleSessionWarn(); },28000);
+  },delay);
+}
+scheduleSessionWarn();
+
+// ── AUDIO EXTENSIONS ──
+var mosq_osc=null, mosq_gain=null;
+function startMosquito() {
+  var ctx=getAC();
+  mosq_osc=ctx.createOscillator(); mosq_gain=ctx.createGain();
+  mosq_osc.connect(mosq_gain); mosq_gain.connect(ctx.destination);
+  mosq_osc.type='sawtooth'; mosq_osc.frequency.value=800;
+  mosq_gain.gain.value=0.015; mosq_osc.start();
+}
+function startDiscordantArp(){
+  var ctx=getAC();
+  var notes=[110, 116.54, 155.56, 164.81, 233.08]; // highly dissonant
+  var i=0;
+  setInterval(function(){
+    var o=ctx.createOscillator(), g=ctx.createGain();
+    o.connect(g); g.connect(ctx.destination);
+    o.type='square'; o.frequency.value=notes[i++%notes.length]* (1+(Math.random()*0.02-0.01));
+    g.gain.setValueAtTime(0.012, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+0.25);
+    o.start(); o.stop(ctx.currentTime+0.3);
+  }, 180);
+}
+
+// ── FLIP MIRROR MODE ──
+setInterval(function(){
+  var mc=document.getElementById('main-content');
+  if(Math.random()<0.15 && mc.classList.contains('show')) {
+    mc.style.transform='scaleX(-1)'; mc.style.transition='transform 0.5s';
+    showToast('🪞 OOPS. We dropped the page. It is backwards now.');
+    setTimeout(function(){ mc.style.transform='rotate(0deg) scaleX(1)'; }, 15000);
+  }
+}, 45000);
+
+// ── KEYBOARD SCRAMBLER ──
+document.addEventListener('input', function(e){
+  if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.tagName==='TEXT') {
+    if(Math.random()<0.3) {
+      var v=e.target.value;
+      if(v.length>0) {
+        var last=v.charCodeAt(v.length-1);
+        e.target.value = v.substring(0, v.length-1) + String.fromCharCode(last+1);
+      }
+    }
+  }
+});
+
+// ── BUILD STARS on enter ──
+var _origBuildHoverText = buildHoverText;
+buildHoverText = function(){ _origBuildHoverText(); buildStars(); };
+
+// ── CONSOLE ──
+console.log('%c⛔ STOP','color:#FF006E;font-size:42px;font-weight:bold');
+console.log('%cLooking in console? Relatable.\n\nanxiety_level: ' + anxiety_level + '\nis_user_crying: ' + is_user_crying + '\nconstant_pain: [too long to display]\n\nUr IP logged. Ur fonts detected. Ur soul: processing.','color:#00E5CC;font-size:13px');
+setInterval(function(){ console.warn('[DIGITALMIGRAIN] anxiety_level: '+(++anxiety_level)+' | is_user_crying:'+(anxiety_level>50)); }, 8000);
+
+// ── PAGE TILT every 8s ──
+setInterval(function(){
+  var mc=document.getElementById('main-content');
+  if(!mc||!mc.classList.contains('show')) return;
+  var tilt=(Math.random()-.5)*7;
+  mc.style.transition='transform .5s ease';
+  mc.style.transform='rotate('+tilt+'deg)';
+  setTimeout(function(){ mc.style.transform='rotate(0deg)'; setTimeout(function(){ mc.style.transition=''; },600); },1800);
+},8000);
+
+// ── RAGE SCROLL every 35s ──
+setInterval(function(){
+  if(!document.getElementById('main-content').classList.contains('show')) return;
+  var targets=[0,document.body.scrollHeight,Math.random()*document.body.scrollHeight*0.7];
+  window.scrollTo({top:targets[Math.floor(Math.random()*targets.length)],behavior:'smooth'});
+  showToast('📜 Scroll adjusted for ur comfort. (it was not for ur comfort)');
+},35000);
+
+// ── CONTENT SHAKE (replaces body margin hack) ──
+setInterval(function(){
+  var mc=document.getElementById('main-content');
+  if(mc&&mc.classList.contains('show')&&!mc.style.transition){
+    mc.style.marginLeft=(Math.random()-.5)*5+'px';
+  }
+},130);
+
+// ── GONG / BELL CRASH ──
+function playGong(){
+  if(!audio_started) return;
+  var ctx=getAC();
+  [80,160,240,320].forEach(function(f,i){
+    var o=ctx.createOscillator(),g=ctx.createGain();
+    o.connect(g);g.connect(ctx.destination);
+    o.frequency.value=f;o.type='sine';
+    g.gain.setValueAtTime(0.28/(i+1),ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+3.5);
+    o.start();o.stop(ctx.currentTime+3.6);
+  });
+}
+function playFoghorn(){
+  if(!audio_started) return;
+  var ctx=getAC();
+  var o=ctx.createOscillator(),g=ctx.createGain();
+  o.connect(g);g.connect(ctx.destination);
+  o.frequency.setValueAtTime(130,ctx.currentTime);
+  o.frequency.linearRampToValueAtTime(75,ctx.currentTime+1);
+  o.type='sawtooth';
+  g.gain.setValueAtTime(0.22,ctx.currentTime);
+  g.gain.linearRampToValueAtTime(0,ctx.currentTime+1.1);
+  o.start();o.stop(ctx.currentTime+1.2);
+}
+(function schedGong(){ setTimeout(function(){ playGong(); schedGong(); },16000+Math.random()*18000); })();
+(function schedFog(){ setTimeout(function(){ playFoghorn(); schedFog(); },22000+Math.random()*25000); })();
+
+// ── IMPOSSIBLE CAPTCHA ──
+var captcha_cols=['#FF3D00','#00E5CC','#FF006E','#080810','#CCFF00','#6B3A2A','#2A2A6B','#2E6B57','#6B2E2E','#4A6B2E'];
+function regenCaptcha(){
+  var grid=document.getElementById('captcha-grid');
+  if(!grid) return;
+  grid.innerHTML='';
+  for(var i=0;i<9;i++){
+    (function(){
+      var sq=document.createElement('div');
+      sq.style.cssText='height:56px;background:'+captcha_cols[Math.floor(Math.random()*captcha_cols.length)]+';border:3px solid transparent;border-radius:4px;transition:border .1s';
+      sq.addEventListener('click',function(){
+        beep(150,.4,.1);
+        sq.style.border='3px solid var(--light)';
+        setTimeout(function(){
+          document.getElementById('captcha-msg').textContent='❌ Wrong. No traffic lights exist here. Try again. (same result)';
+          sq.style.border='3px solid transparent';
+        },300);
+      });
+      grid.appendChild(sq);
+    })();
+  }
+  document.getElementById('captcha-msg').textContent='';
+}
+regenCaptcha();
+
+// ── DARK MODE / CONTRAST TOGGLES (both break things) ──
+var dark_on=false, contrast_on=false;
+function toggleDark(){
+  dark_on=!dark_on;
+  if(dark_on){
+    document.body.style.filter=(document.body.style.filter||'')+' brightness(0.05)';
+    document.getElementById('access-msg').textContent='🌙 Dark mode: ON. (everything is now invisible. this is intentional.)';
+    showToast('🌙 Dark mode enabled. U cannot see anything. We cannot help.');
+  } else {
+    document.body.style.filter=document.body.style.filter.replace(' brightness(0.05)','');
+    document.getElementById('access-msg').textContent='☀️ Dark mode: OFF. (we reset some other settings too. sorry.)';
+    document.body.style.fontFamily='Wingdings, Symbol, serif'; // break font
+  }
+}
+function toggleContrast(){
+  contrast_on=!contrast_on;
+  document.body.style.letterSpacing=contrast_on?'0.4em':'';
+  document.body.style.lineHeight=contrast_on?'0.6':'';
+  document.getElementById('access-msg').textContent=contrast_on?'♥️ High contrast: ON. (everything overlaps now. for contrast.)':'♥️ High contrast: OFF. (something else broke instead.)';
+}
+
+// ── LIVE CHAT ──
+var chat_msgs=['support_bot_3: Hello! How can we ignore u today?','support_bot_3: ur issue escalated to /dev/null','support_bot_3: Have u tried turning ur expectations off?','support_bot_3: ur complaint filed under “not our problem”','support_bot_3: We see ur still here. Bold strategy.','support_bot_3: Please rate this chat 5 stars or else.','admin_real: [user banned for asking too many questions]','support_bot_3: ur ticket is #undefined. Please keep it.','support_bot_3: We are transferring u to a senior void.','support_bot_3: ur satisfaction is below zero. investigating.'];
+var chat_idx2=0;
+function initChat(){
+  var log=document.getElementById('chat-log');
+  if(!log) return;
+  function addMsg(){
+    var m=document.createElement('div');
+    m.style.cssText='margin-bottom:4px;padding-bottom:3px;border-bottom:1px solid rgba(255,255,255,.06);word-break:break-word;color:var(--avo)';
+    m.textContent=chat_msgs[chat_idx2++%chat_msgs.length];
+    log.appendChild(m); log.scrollTop=log.scrollHeight;
+    setTimeout(addMsg,3000+Math.random()*4000);
+  }
+  setTimeout(addMsg,1500);
+}
+function sendChatMsg(){
+  var inp=document.getElementById('chat-inp'),log=document.getElementById('chat-log');
+  if(!inp||!log||!inp.value.trim()) return;
+  var m=document.createElement('div');
+  m.style.cssText='margin-bottom:4px;color:var(--light);word-break:break-word';
+  m.textContent='u: '+inp.value; log.appendChild(m);
+  inp.value=''; log.scrollTop=log.scrollHeight;
+  setTimeout(function(){
+    var r=document.createElement('div');
+    r.style.cssText='margin-bottom:4px;word-break:break-word;color:var(--avo)';
+    var rr=['support_bot_3: We cannot process ur request at this time.','support_bot_3: Did u try turning it off? (the website cannot be turned off)','support_bot_3: Ur message deleted for violating TOS §847.','admin_real: [flagged by AI for being too readable]','support_bot_3: ERROR: ur feelings not found in our database.'];
+    r.textContent=rr[Math.floor(Math.random()*rr.length)];
+    log.appendChild(r); log.scrollTop=log.scrollHeight;
+  },1400+Math.random()*1000);
+}
+// init chat when main loads
+var _origEnter=enterSite;
+enterSite=function(){
+  _origEnter();
+  regenCaptcha();
+  initChat();
+  document.getElementById('live-chat-wrap').style.display='block';
+};
+</script>
+<!-- LIVE CHAT -->
+<div id="live-chat-wrap" style="display:none;position:fixed;bottom:10px;right:10px;z-index:87500;width:200px;font-family:'Courier New',monospace;border:2px solid var(--avo);background:var(--grey)">
+  <div style="background:var(--avo);color:var(--grey);padding:5px 9px;font-family:Impact;font-size:.9em;display:flex;justify-content:space-between;align-items:center">
+    <span>💬 LIVE SUPPORT</span>
+    <span onclick="document.getElementById('live-chat-wrap').style.display='none'" style="cursor:none!important;background:var(--blood);color:var(--beige);padding:0 5px;font-size:.9em">&times;</span>
+  </div>
+  <div id="chat-log" style="height:110px;overflow-y:auto;padding:5px;font-size:.66em"></div>
+  <div style="display:flex;gap:3px;padding:4px;border-top:1px solid var(--blood)">
+    <input id="chat-inp" type="text" style="flex:1;background:#111;border:1px solid var(--blood);color:var(--avo);font-size:.68em;padding:3px;outline:none" placeholder="type (ignored)">
+    <button onclick="sendChatMsg()" style="background:var(--blood);color:var(--beige);font-family:Impact;font-size:.72em;border:none;padding:3px 7px">SEND</button>
+  </div>
+</div>
+</body>
+</html>
